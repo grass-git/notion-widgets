@@ -8,9 +8,10 @@
   Redirect shim: Notion's API drops non-http(s) link hrefs, so the Library
   links here and this page hands off to the obsidian:// URI.
 
-  Creates 01 Inbox/Lecture <today>.md in vault "Engineering" (Obsidian
-  auto-increments the name on collision). Body = the vault's
-  99 Backend/Templates/Lecture Note.md with {{date}} filled at click time,
+  Creates Lecture <today>.md in the school inbox (FOLDER below) of vault
+  "Universal" (Obsidian auto-increments the name on collision). Body = that
+  vault's 98 - Reference/98 - Templates/Engineering/Lecture Note.md with
+  {{date:YYYY-MM-DD}} filled at click time,
   so date: is always the day the note was created. KEEP IN SYNC: if that
   template changes, update TEMPLATE below and push.
 -->
@@ -39,14 +40,14 @@
     <div class="hint">If nothing happened, click the button. You can close this tab afterwards.</div>
   </div>
 <script>
-  // Verbatim mirror of 99 Backend/Templates/Lecture Note.md. No title heading
+  // Verbatim mirror of the vault's Engineering/Lecture Note.md template. No title heading
   // by design: the note opens on blank space under the frontmatter (the notes
   // section) and a --- divider closes it off above Key ideas to distill.
   var TEMPLATE = [
     "---",
     "type: lecture",
     'course: ""',
-    "date: {{date}}",
+    "date: {{date:YYYY-MM-DD}}",
     "distilled: false",
     "---",
     "",
@@ -63,14 +64,17 @@
     ""
   ].join("\n");
 
+  var VAULT = "Universal";
+  var FOLDER = "05 - Commitments/03 - Education/01 - Engineering/01 Inbox/";
+
   // Date the note is created = the moment this page is opened.
   var d = new Date();
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
   var today = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 
-  var content = TEMPLATE.replace(/\{\{date\}\}/g, today);
-  var uri = "obsidian://new?vault=Engineering"
-          + "&file=" + encodeURIComponent("01 Inbox/Lecture " + today)
+  var content = TEMPLATE.replace(/\{\{date:YYYY-MM-DD\}\}/g, today);
+  var uri = "obsidian://new?vault=" + encodeURIComponent(VAULT)
+          + "&file=" + encodeURIComponent(FOLDER + "Lecture " + today)
           + "&content=" + encodeURIComponent(content);
 
   document.getElementById("go").href = uri;
